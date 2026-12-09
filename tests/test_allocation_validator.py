@@ -1,3 +1,7 @@
+import dataclasses
+
+import pytest
+
 from remit.allocation_validator import validate_allocations
 
 
@@ -40,9 +44,6 @@ def test_many_small_allocations_sum_exactly():
 
 
 def test_decision_is_immutable():
-    import dataclasses
-    import pytest
-
     decision = validate_allocations(100, [100])
     with pytest.raises(dataclasses.FrozenInstanceError):
         decision.status = "REVIEW_REQUIRED"
